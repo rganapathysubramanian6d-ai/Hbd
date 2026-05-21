@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Yuuliana 🎂</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      background: linear-gradient(135deg,#ff8dc7,#ffb6e6,#ffd6f5);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    /* Floating Emojis */
+    .emoji{
+      position:absolute;
+      font-size:2rem;
+      animation: float 10s linear infinite;
+      opacity:0.8;
+      user-select:none;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    /* Main Birthday Card */
+    .container{
+      text-align:center;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+      padding:45px;
+      border-radius:30px;
+      box-shadow:0 0 30px rgba(0,0,0,0.2);
+      z-index:10;
+      width:90%;
+      max-width:700px;
+    }
+
+    h1{
+      font-size:4rem;
+      color:white;
+      text-shadow:0 0 15px hotpink;
+      animation: glow 2s infinite alternate;
+    }
+
+    h2{
+      margin-top:10px;
+      font-size:2.5rem;
+      color:#fff;
+      text-shadow:0 0 10px #ff1493;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px white;
+      }
+      to{
+        text-shadow:0 0 25px #ff1493;
+      }
+    }
+
+    p{
+      margin-top:20px;
+      color:white;
+      font-size:1.4rem;
+      line-height:1.6;
+    }
+
+    .cake{
+      font-size:6rem;
+      margin-top:20px;
+      animation:bounce 1.5s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+    }
+
+    .btn{
+      margin-top:30px;
+      padding:14px 28px;
+      border:none;
+      border-radius:30px;
+      background:white;
+      color:#ff1493;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+      background:#ff1493;
+      color:white;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Emojis -->
+  <script>
+    const emojis = [
+      "🎂","🎉","🎈","💖","✨","🥳",
+      "🎁","💜","🌸","💫","🍰","🩷",
+      "💕","🎊","💗"
+    ];
+
+    for(let i=0;i<100;i++){
+      let emoji = document.createElement("div");
+      emoji.classList.add("emoji");
+
+      emoji.innerHTML =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+      emoji.style.left = Math.random()*100 + "vw";
+      emoji.style.animationDuration =
+        (5 + Math.random()*10) + "s";
+
+      emoji.style.fontSize =
+        (20 + Math.random()*40) + "px";
+
+      emoji.style.animationDelay =
+        Math.random()*5 + "s";
+
+      document.body.appendChild(emoji);
+    }
+  </script>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+
+    <h2>YUULIANA 💖</h2>
+
+    <p>
+      Wishing you a day filled with happiness,
+      laughter, love, cake, and beautiful memories! ✨
+    </p>
+
+    <div class="cake">🎂</div>
+
+    <button class="btn" onclick="showMessage()">
+      Open Birthday Surprise 🎁
+    </button>
+
+  </div>
+
+  <script>
+    function showMessage(){
+      alert("Happy Birthday Yuuliana 🥳💖🎂✨");
+    }
+  </script>
+
+</body>
+</html>
